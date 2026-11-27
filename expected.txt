@@ -1,0 +1,4 @@
+inspect_lot
+segregate_lot
+inspect_lot
+release_lot

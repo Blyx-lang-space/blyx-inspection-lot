@@ -1,0 +1,27 @@
+{
+  "inspection_lot_start": {
+    "prefix": "inspection_lot_start",
+    "body": "inspection_lot_start()",
+    "description": "Inspection Lot \u00b7 Release, reject or rework a lot based on observed defects and its configured acceptance limit."
+  },
+  "inspection_lot_step": {
+    "prefix": "inspection_lot_step",
+    "body": "inspection_lot_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Inspection Lot \u00b7 Release, reject or rework a lot based on observed defects and its configured acceptance limit."
+  },
+  "inspection_lot_command": {
+    "prefix": "inspection_lot_command",
+    "body": "inspection_lot_command(${1:snapshot})",
+    "description": "Inspection Lot \u00b7 Release, reject or rework a lot based on observed defects and its configured acceptance limit."
+  },
+  "inspection_lot_replay": {
+    "prefix": "inspection_lot_replay",
+    "body": "inspection_lot_replay(${1:events}, ${2:values})",
+    "description": "Inspection Lot \u00b7 Release, reject or rework a lot based on observed defects and its configured acceptance limit."
+  },
+  "Import inspection_lot": {
+    "prefix": "use_inspection_lot",
+    "body": "use vendor::inspection_lot::inspection_lot;",
+    "description": "Import the installed Inspection Lot module"
+  }
+}
