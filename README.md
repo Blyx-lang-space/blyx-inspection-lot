@@ -1,10 +1,12 @@
 # Inspection Lot
 
-![Package logo](vendor/inspection_lot/assets/logo.png)
+![Western capercaillie](vendor/inspection_lot/assets/logo.png)
 
 Release, reject or rework a lot based on observed defects and its configured acceptance limit.
 
-Logistics, utilities and production · framework · 0.1.1
+Logistics, utilities and production · framework · 0.1.2
+
+Framework bird: Western capercaillie.
 
 ## Drive the workflow
 
@@ -37,10 +39,10 @@ Run `blyxc native-run main.blyx` to reproduce `expected.txt`. Run `blyxc native-
 ## Try the published project
 
 ```sh
-nest demo inspection_lot@0.1.1
+nest demo inspection_lot@0.1.2
 blyxc native-run inspection_lot-demo/main.blyx
 ```
 
-Install with `nest add inspection_lot@0.1.1` and import `vendor::inspection_lot::inspection_lot`.
+Install with `nest add inspection_lot@0.1.2` and import `vendor::inspection_lot::inspection_lot`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
