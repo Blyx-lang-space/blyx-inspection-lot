@@ -8,6 +8,9 @@ Logistics, utilities and production · framework · 0.1.2
 
 Framework bird: Western capercaillie.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-inspection-lot](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-inspection-lot.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-inspection-lot)
+
 ## Drive the workflow
 
 Start with `inspection_lot_start()`. For each event call `inspection_lot_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `inspection_lot_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
