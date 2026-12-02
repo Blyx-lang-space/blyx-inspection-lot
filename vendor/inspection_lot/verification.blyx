@@ -1,0 +1,53 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use inspection_lot;
+
+pub fn inspection_lot_verify_install() -> i64 {
+    let mut state = inspection_lot_start();
+    state = inspection_lot_step(state, "limit", 2.0);
+    if (inspection_lot_command(state)) != "inspect_lot" { return 1; }
+    state = inspection_lot_step(state, "defects", 4.0);
+    if (inspection_lot_command(state)) != "segregate_lot" { return 2; }
+    state = inspection_lot_step(state, "retest", 0.0);
+    if (inspection_lot_command(state)) != "inspect_lot" { return 3; }
+    state = inspection_lot_step(state, "defects", 1.0);
+    if (inspection_lot_command(state)) != "release_lot" { return 4; }
+    if (len(inspection_lot_step([], "bad", 0.0))) != 0 { return 5; }
+    if (inspection_lot_command(inspection_lot_step(inspection_lot_start(), "unrecognized", 0.0))) != "reject" { return 6; }
+    if (len(inspection_lot_replay(args_new(), [1]))) != 0 { return 7; }
+    let mut events = args_new();
+    events = args_push(events, "limit");
+    events = args_push(events, "defects");
+    events = args_push(events, "retest");
+    events = args_push(events, "defects");
+    if (inspection_lot_command(inspection_lot_replay(events, [2, 4, 0, 1]))) != "release_lot" { return 8; }
+    let branch_0 = inspection_lot_step([0, 0, 0], "limit", 0.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && inspection_lot_command(branch_0) == "inspect_lot") != true { return 9; }
+    let branch_1 = inspection_lot_step([1, 0, 0], "defects", 0.0);
+    if (at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && inspection_lot_command(branch_1) == "release_lot") != true { return 10; }
+    let branch_2 = inspection_lot_step([1, 0, 0], "defects", 1.0);
+    if (at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && inspection_lot_command(branch_2) == "segregate_lot") != true { return 11; }
+    let branch_3 = inspection_lot_step([3, 0, 0], "retest", 0.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && inspection_lot_command(branch_3) == "inspect_lot") != true { return 12; }
+    let branch_4 = inspection_lot_step([3, 0, 0], "scrap", 0.0);
+    if (at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && inspection_lot_command(branch_4) == "discard_lot") != true { return 13; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn inspection_lot_check_name(code: i64) -> str {
+    if code == 1 { return "limit 2.0: inspect_lot"; }
+    if code == 2 { return "defects 4.0: segregate_lot"; }
+    if code == 3 { return "retest 0.0: inspect_lot"; }
+    if code == 4 { return "defects 1.0: release_lot"; }
+    if code == 5 { return "len(inspection_lot_step([], \"bad\", 0.0))"; }
+    if code == 6 { return "inspection_lot_command(inspection_lot_step(inspection_lot_start(), \"unrecognized\", 0.0))"; }
+    if code == 7 { return "len(inspection_lot_replay(args_new(), [1]))"; }
+    if code == 8 { return "inspection_lot_command(inspection_lot_replay(events, [2, 4, 0, 1]))"; }
+    if code == 9 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 0.0 && inspection_lot_command(branch_0) == \"inspect_lot\""; }
+    if code == 10 { return "at(branch_1, 0) == 2.0 && at(branch_1, 1) == 0.0 && inspection_lot_command(branch_1) == \"release_lot\""; }
+    if code == 11 { return "at(branch_2, 0) == 3.0 && at(branch_2, 1) == 0.0 && inspection_lot_command(branch_2) == \"segregate_lot\""; }
+    if code == 12 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 0.0 && inspection_lot_command(branch_3) == \"inspect_lot\""; }
+    if code == 13 { return "at(branch_4, 0) == 4.0 && at(branch_4, 1) == 0.0 && inspection_lot_command(branch_4) == \"discard_lot\""; }
+    ""
+}
