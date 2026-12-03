@@ -1,0 +1,13 @@
+use std::cli;
+use inspection_lot;
+use batch;
+
+fn main() {
+    let first = inspection_lot_replay_chunk(inspection_lot_start(), args_push(args_push(args_new(), "limit"), "unrecognized"), [2.0, 0]);
+    let checkpoint = inspection_lot_resume(first);
+    let tail = inspection_lot_replay_chunk(checkpoint, args_push(args_push(args_push(args_new(), "defects"), "retest"), "defects"), [4.0, 0.0, 1.0]);
+    println!("Accepted events before retry");
+    println!(at(first, 1));
+    println!(inspection_lot_command(checkpoint));
+    println!(inspection_lot_command(inspection_lot_resume(tail)));
+}

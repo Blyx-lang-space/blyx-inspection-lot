@@ -1,0 +1,4 @@
+Accepted events before retry
+1
+inspect_lot
+release_lot
