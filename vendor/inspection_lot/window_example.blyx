@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use inspection_lot;
+
+fn main() {
+    let initial = inspection_lot_cursor();
+    let first = inspection_lot_replay_window(initial, 0, args_push(args_new(), "limit"), [2.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_new(), "limit"), "defects"), "retest"), "defects");
+    let values = [2.0, 4.0, 0.0, 1.0];
+    let finished = inspection_lot_replay_window(first, 0, remaining, values);
+    let repeated = inspection_lot_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(inspection_lot_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}

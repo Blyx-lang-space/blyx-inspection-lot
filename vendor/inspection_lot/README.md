@@ -64,3 +64,10 @@ The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/
 Import `vendor::inspection_lot::batch`. Pass the current state, an event list and a parallel numeric vector to `inspection_lot_replay_chunk(state, events, values)`. The receipt is `[status, accepted, phase, saved, prior_action]`. Status 0 means every event was accepted. Status 1 identifies the first rejected event at the zero-based index `accepted`. Call `inspection_lot_resume(receipt)` to recover the last accepted checkpoint, correct the failed event and submit the remaining input. Unequal input lengths return `[2, 0]`. Invalid starting states return `[3, 0]`.
 
 Run `blyxc native-run vendor/inspection_lot/batch_example.blyx` from an extracted Nest package. It accepts the `limit` event, stops at an unknown event and resumes from the checkpoint through `defects`. The final command is `release_lot`.
+
+<!-- blyx-window-api -->
+## Retry an overlapping event window
+
+Import `vendor::inspection_lot::window`. Start with `inspection_lot_cursor()`, then pass the cursor, the first zero-based offset, the events and their values to `inspection_lot_replay_window`. Store the returned cursor with your application checkpoint. Resending all or part of the same immutable stream skips every already accepted offset. Give each independent stream its own cursor.
+
+The result contains status, the next absolute offset and the three fields of the framework's state. Status 0 accepts the window, 1 points to the first rejected event, 2 reports a gap and 3 reports an invalid range or unequal input lengths. Offsets fit exactly through 9,007,199,254,740,991. An invalid checkpoint yields an empty vector. The example replays 4 events twice and ends at offset 4 both times.
